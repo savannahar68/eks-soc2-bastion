@@ -316,16 +316,31 @@ What it does NOT manage (intentional):
 
 ## What this gets you for SOC 2
 
-| Control | Before | SSH Bastion | Tailscale | SSM Bastion (our choice) |
-|---|---|---|---|---|
-| EKS API reachable from internet | Yes (`0.0.0.0/0`) | No | No | No |
-| Open inbound ports on jump host | N/A | Port 22 | None | None |
-| Key/credential distribution | AWS SSO only | SSH keys per developer | Tailscale per device | AWS SSO only |
-| Access revocation is automatic | Partial | No (keys linger) | No (separate ACL) | Yes — revoke SSO, done |
-| Audit trail of sessions | None | None (unless configured) | Tailscale logs | CloudTrail + CloudWatch full transcript |
-| Command-level audit log | None | None | None | auditd + SSM session streaming |
-| OS patching | Manual | Manual | Manual | Automatic (dnf-automatic, security only) |
-| Extra infra to maintain | None | None | Tailscale/Headscale node | None |
-| Developer laptop setup | AWS CLI | SSH client + key | Tailscale agent | SSM plugin (one brew install) |
+**EKS API reachable from internet**
+Before: Yes (0.0.0.0/0) → SSH Bastion: No → Tailscale: No → SSM Bastion: No
+
+**Open inbound ports on jump host**
+Before: N/A → SSH Bastion: Port 22 → Tailscale: None → SSM Bastion: None
+
+**Credential distribution**
+Before: AWS SSO only → SSH Bastion: SSH keys per developer → Tailscale: Tailscale per device → SSM Bastion: AWS SSO only
+
+**Access revocation is automatic**
+Before: Partial → SSH Bastion: No (keys linger) → Tailscale: No (separate ACL) → SSM Bastion: Yes — revoke SSO, done
+
+**Audit trail of sessions**
+Before: None → SSH Bastion: None (unless you configure it) → Tailscale: Tailscale logs → SSM Bastion: CloudTrail + full CloudWatch transcript
+
+**Command-level audit log**
+Before: None → SSH Bastion: None → Tailscale: None → SSM Bastion: auditd + SSM session streaming
+
+**OS patching**
+Before: Manual → SSH Bastion: Manual → Tailscale: Manual → SSM Bastion: Automatic (dnf-automatic, security only)
+
+**Extra infra to maintain**
+Before: None → SSH Bastion: None → Tailscale: Tailscale/Headscale node → SSM Bastion: None
+
+**Developer laptop setup**
+Before: AWS CLI → SSH Bastion: SSH client + key → Tailscale: Tailscale agent → SSM Bastion: one brew install
 
 The Vanta check passes, and honestly the setup is better than what most teams run even without a compliance requirement pushing them toward it.
