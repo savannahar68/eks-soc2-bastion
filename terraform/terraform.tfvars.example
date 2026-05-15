@@ -1,0 +1,17 @@
+aws_region                    = "us-east-1"
+account_id                    = "YOUR_ACCOUNT_ID"
+eks_cluster_name              = "production-eks-cluster"
+eks_cluster_security_group_id = "sg-090d725bc35be068a"
+vpc_id                        = "vpc-02cdab580da909b3c"
+public_subnet_id              = "subnet-05d74d68ct0446478"
+
+# Get latest Amazon Linux 2023 AMI from:
+# AWS Console -> EC2 -> Launch Instance -> Amazon Linux 2023 -> copy AMI ID
+# or: aws ec2 describe-images --owners amazon --filters "Name=name,Values=al2023-ami-2023*-x86_64" \
+#       --query 'sort_by(Images, &CreationDate)[-1].ImageId' --output text
+ami_id = "ami-0cca150d127c2216f"
+
+instance_type  = "t3.micro"
+key_pair_name  = "production-bastion-key"
+environment    = "production"
+project        = "infino"
