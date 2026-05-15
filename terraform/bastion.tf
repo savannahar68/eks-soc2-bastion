@@ -108,9 +108,6 @@ resource "aws_instance" "bastion" {
     #!/bin/bash
     set -e
 
-    # ----------------------------------------------------------
-    # kubectl
-    # ----------------------------------------------------------
     KUBECTL_VERSION=$(aws eks describe-cluster \
       --name ${var.eks_cluster_name} \
       --region ${var.aws_region} \
@@ -130,10 +127,8 @@ resource "aws_instance" "bastion" {
       --kubeconfig /home/ssm-user/.kube/config
     chown -R ssm-user:ssm-user /home/ssm-user/.kube
 
-    # ----------------------------------------------------------
     # Automatic security updates (security patches only, not all updates)
     # Runs daily via systemd timer, logs to /var/log/dnf.log
-    # ----------------------------------------------------------
     dnf install -y dnf-automatic
 
     sed -i 's/^upgrade_type\s*=.*/upgrade_type = security/' /etc/dnf/automatic.conf
@@ -142,11 +137,9 @@ resource "aws_instance" "bastion" {
 
     systemctl enable --now dnf-automatic.timer
 
-    # ----------------------------------------------------------
     # auditd — kernel-level command audit log
     # Logs every execve syscall (every command run) with user + timestamp
     # View with: sudo ausearch -sc execve --start recent
-    # ----------------------------------------------------------
     systemctl enable --now auditd
 
     # Audit all command executions for 64-bit and 32-bit processes

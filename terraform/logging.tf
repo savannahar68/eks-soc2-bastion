@@ -1,7 +1,5 @@
-# -------------------------------------------------------
 # CloudWatch Log Group for SSM session transcripts
 # Every command typed in every session is streamed here
-# -------------------------------------------------------
 
 resource "aws_cloudwatch_log_group" "ssm_sessions" {
   name              = "/ssm/sessions/${var.environment}-bastion"
@@ -10,10 +8,7 @@ resource "aws_cloudwatch_log_group" "ssm_sessions" {
   tags = local.tags
 }
 
-# -------------------------------------------------------
 # IAM: allow the bastion role to write session logs
-# -------------------------------------------------------
-
 resource "aws_iam_role_policy" "ssm_session_logging" {
   name = "BastionSSMSessionLogging"
   role = aws_iam_role.bastion.id
@@ -36,12 +31,9 @@ resource "aws_iam_role_policy" "ssm_session_logging" {
   })
 }
 
-# -------------------------------------------------------
 # SSM Session Manager preferences
 # Streams full session content (every command + output) to CloudWatch
 # User on the bastion cannot disable or tamper with this
-# -------------------------------------------------------
-
 resource "aws_ssm_document" "session_preferences" {
   name          = "SSM-SessionManagerRunShell"
   document_type = "Session"
